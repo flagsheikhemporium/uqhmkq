@@ -1,0 +1,45 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+# Cargo build output
+debug/
+target/
+**/target/
+
+# rustfmt backups
+**/*.rs.bk
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+**/.DS_Store
+
+# Local state and secrets
+.env
+.local/
+.secrets
+
+# Coverage
+/*.profraw
+/coverage/
+/cobertura.xml
+/tarpaulin-report.html
+
+# Local planning state (not GitHub state)
+.issues/
+.docs/
+
+# Python / maturin artifacts
+.venv/
+**/.venv/
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.pytest_cache/
+**/.pytest_cache/
+.mypy_cache/
+**/.mypy_cache/
+dist/
+build/

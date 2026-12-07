@@ -1,0 +1,39 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+[workspace]
+resolver = "3"
+members = [
+    "risk-core",
+    "risk-portfolio",
+    "risk-analytics",
+    "risk-rs",
+    "risk-ffi",
+    "examples",
+]
+exclude = ["alloc-tests", "risk-py"]
+
+[workspace.package]
+version = "0.6.0"
+edition = "2024"
+rust-version = "1.90"
+license = "MIT"
+authors = ["Joaquin Bejar <jb@taunais.com>"]
+repository = "https://github.com/joaquinbejar/risk-rs"
+keywords = ["finance", "risk", "trading", "exchange", "pre-trade"]
+categories = ["finance"]
+
+[workspace.dependencies]
+thiserror = "2.0"
+serde = { version = "1.0", features = ["derive"] }
+rust_decimal = { version = "1.43", default-features = false, features = ["std", "maths"] }
+margin-rs = "0.3"
+libm = "0.2"
+criterion = { version = "0.8", default-features = false }
+proptest = "1.12"
+risk-core = { path = "risk-core", version = "0.6" }
+risk-portfolio = { path = "risk-portfolio", version = "0.6" }
+risk-analytics = { path = "risk-analytics", version = "0.6" }
+risk-rs = { path = "risk-rs", version = "0.6" }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

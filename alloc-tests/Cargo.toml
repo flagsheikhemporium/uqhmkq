@@ -1,0 +1,10 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "risk-alloc-tests"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dev-dependencies]
+risk-rs = { path = "../risk-rs" }
+risk-ffi = { path = "../risk-ffi" }

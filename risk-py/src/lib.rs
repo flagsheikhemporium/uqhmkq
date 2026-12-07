@@ -1,0 +1,21 @@
+// 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+//! Python bindings (`risk-py` / `risk_rs._risk_rs`) for `risk-core`, `risk-portfolio`, and `risk-analytics`.
+
+#![deny(unsafe_code)]
+
+mod analytics;
+mod core;
+mod errors;
+mod portfolio;
+
+use pyo3::prelude::*;
+
+#[pymodule]
+fn _risk_rs(py: Python<'_>, m: &Bound<'_, PyModule>) -> PyResult<()> {
+    m.add("__version__", env!("CARGO_PKG_VERSION"))?;
+    errors::register(py, m)?;
+    core::register(m)?;
+    portfolio::register(m)?;
+    analytics::register(m)?;
+    Ok(())
+}
